@@ -1,5 +1,3 @@
-const modal=document.querySelector("#request");
-const field=document.querySelector("#product");
 const navigation=document.querySelector("nav");
 const menuButton=document.querySelector(".toggle");
 function showMenu(open){
@@ -17,25 +15,126 @@ document.addEventListener("keydown",e=>{
     showMenu(false);menuButton.focus();
   }
 });
-document.querySelectorAll("[data-ask]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    if(button.dataset.ask) field.selectedIndex=Number(button.dataset.ask);
-    modal.showModal();
-    document.body.classList.add("locked");
+
+const one=selector=>document.querySelector(selector);
+const panel=one('#request'), launcher=one('#whatsapp'), product=one('#product');
+const widthField=one('#panel-width'), typeField=one('#panel-type');
+const quantity=one('#quantity'), notes=one('#specs'), flag=one('#flag-size');
+const selected={lanyards:['16 mm','Satin'],keychains:['16 mm','Satin']};
+const currency=new Intl.NumberFormat('en-PK',{maximumFractionDigits:2});
+const money=n=>'Rs. '+currency.format(n);
+const sheet=window.printRates||{};
+function rates(id,eachVariant=false) {
+  let rows=sheet[id]||[];
+  if(selected[id]){
+    const [size,kind]=selected[id];
+    rows=eachVariant ? Object.values(rows).flatMap(widths=>Object.values(widths).flat()) : rows[size]?.[kind]||[];
+  }
+  return rows.filter(t=>t&&Number.isInteger(t.min)&&t.min>0&&Number.isFinite(t.price)&&t.price>0).sort((a,b)=>b.min-a.min);
+}
+function priceLabel(place,text){
+  place.hidden=!text;
+  place.textContent=text;
+}
+function fromRate(tiers){
+  if(!tiers.length)return '';
+  const lowest=tiers.reduce((a,b)=>a.price<b.price?a:b);
+  return 'From '+money(lowest.price)+' each'+(lowest.min>1?' for '+lowest.min+'+':'');
+}
+function refresh(){
+  document.querySelectorAll('[data-price]').forEach(el=>{
+    const id=el.dataset.price;
+    priceLabel(el,fromRate(rates(id,id==='keychains')));
   });
+  const units=quantity.valueAsNumber, tiers=rates(product.value);
+  const tier=tiers.find(t=>units>=t.min);
+  let text=fromRate(tiers);
+  if(tier&&quantity.validity.valid){
+    text='Estimate: '+money(tier.price*units)+' at '+money(tier.price)+' each';
+  }else if(tiers.length&&Number.isFinite(units)){
+    text='Ask us about pricing for this quantity.';
+  }
+  priceLabel(one('#estimate'),text);
+}
+function showChoices(){
+  const id=product.value;
+  one('#rib-fields').hidden=!selected[id];
+  one('#flag-field').hidden=id!=='flags';
+  if(selected[id]) [widthField.value,typeField.value]=selected[id];
+  refresh();
+}
+function syncChoice(){
+  selected[product.value]=[widthField.value,typeField.value];
+  if(product.value==='lanyards'){
+    document.querySelectorAll('.choose input[type=radio]').forEach(el=>{
+      el.checked=el.value===(el.name==='width'?widthField.value:typeField.value);
+    });
+  }
+  refresh();
+}
+document.querySelectorAll('.choose input[type=radio]').forEach(el=>el.addEventListener('change',()=>{
+  selected.lanyards=[one('[name=width]:checked').value,one('[name=fabric]:checked').value];
+  product.value='lanyards';
+  showChoices();
+}));
+document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
+  const preview=one('#ribbon-picture');
+  preview.className='picture '+button.dataset.view;
+  preview.setAttribute('aria-label',button.dataset.view==='whole'?'Two full-length printed neck lanyards with silver clips':'Close-up of satin and thicker printed ribbons with silver fastenings');
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+}));
+product.addEventListener('change',showChoices);
+widthField.addEventListener('change',syncChoice);
+typeField.addEventListener('change',syncChoice);
+quantity.addEventListener('input',refresh);
+let lastButton=launcher;
+function setPanel(open,source){
+  if(open){
+    lastButton=source||launcher;
+    if(source?.dataset.ask)product.value=source.dataset.ask;
+    showChoices();
+    showMenu(false);
+  }
+  panel.hidden=!open;
+  launcher.setAttribute('aria-expanded',String(open));
+  launcher.setAttribute('aria-label',open?'Close WhatsApp quote panel':'Open WhatsApp quote panel');
+  launcher.title=open?'Close quote panel':'WhatsApp Print World';
+  launcher.querySelector('use').setAttribute('href',open?'#close':'#wa');
+  if(open){
+    panel.scrollTop=0;
+    one('#dismiss').focus({preventScroll:true});
+  }else if(panel.contains(document.activeElement)||document.activeElement===document.body){
+    lastButton.focus({preventScroll:true});
+  }
+}
+launcher.addEventListener('click',()=>setPanel(panel.hidden,launcher));
+one('#dismiss').addEventListener('click',()=>setPanel(false));
+document.querySelectorAll('[data-ask]').forEach(button=>{
+  button.setAttribute('aria-controls','request');
+  button.addEventListener('click',()=>setPanel(true,button));
 });
-document.querySelector("#dismiss").addEventListener("click",()=>modal.close());
-modal.addEventListener("close",()=>document.body.classList.remove("locked"));
-modal.addEventListener("click",e=>{if(e.target===modal)modal.close()});
-document.querySelector("#form").addEventListener("submit",event=>{
+document.addEventListener('keydown',event=>{
+  if(!panel.hidden&&event.key==='Escape')setPanel(false);
+});
+document.addEventListener('click',event=>{
+  if(!panel.hidden&&!event.target.closest('.contact-dock,[data-ask],.choose'))setPanel(false);
+});
+one('#form').addEventListener('submit',event=>{
   event.preventDefault();
-  const qty=document.querySelector("#quantity").valueAsNumber;
-  const extra=document.querySelector("#specs").value.trim();
-  const body=encodeURIComponent(["Hello Print World, could you please quote for this order?","Product: "+field.value,"Quantity: "+qty,extra,"Please let me know the price and collection date."].filter(Boolean).join("\n"));
-  if (event.submitter?.value==="email"){
-    location.href="mailto:printworld577@gmail.com?subject="+encodeURIComponent("Printing quote | "+field.value)+"&body="+body;
+  const id=product.value;
+  const name=product.selectedOptions[0].textContent;
+  const rows=['Hello Print World, could I get a quote for '+name+'?'];
+  if(selected[id]) rows.push('Ribbon: '+selected[id].join(' / '));
+  if(id==='flags'&&flag.value.trim()) rows.push('Flag size: '+flag.value.trim());
+  if(quantity.value) rows.push('Quantity: '+quantity.valueAsNumber);
+  if(notes.value.trim()) rows.push('Details: '+notes.value.trim());
+  rows.push('Please confirm the price and collection date.');
+  const body=encodeURIComponent(rows.join('\n'));
+  if(event.submitter?.value==='email'){
+    location.href='mailto:printworld577@gmail.com?subject='+encodeURIComponent('Quote for '+name)+'&body='+body;
   }else{
-    window.open("https://wa.me/923363454702?text="+body,"_blank","noopener,noreferrer");
+    window.open('https://wa.me/923363454702?text='+body,'_blank','noopener,noreferrer');
   }
 });
+showChoices();
 
