@@ -1,0 +1,32 @@
+.guide{display:block;width:fit-content;font-weight:700;font-size:1rem;color:#075e9e;text-decoration:underline;text-underline-offset:4px;margin-top:17px;order:4}
+.guide:hover,.answers a:hover{color:#ae1325}
+.service-intro{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:7%;padding-block:clamp(38px,5vw,78px)}
+.crumb{color:#b9c8db;font-size:.98rem;margin-bottom:26px}
+.crumb a{color:#77cfff;margin-right:.4em;text-decoration:underline;text-underline-offset:4px}
+.service h1{font-size:clamp(2.8rem,5.25vw,4.6rem);max-width:13ch;overflow-wrap:break-word}
+.service h1 span{display:inline}
+.service .actions{flex-wrap:wrap}
+.sizes,.faq{padding-block:clamp(38px,5vw,76px)}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:32px}
+.choices article{border-top:3px solid #009cf4;padding-top:20px}
+.choices h3{font-size:clamp(1.24rem,1.8vw,1.6rem)}
+.choices p,.answers p{font-size:1.07rem;line-height:1.66;color:#34445b;margin-top:12px}
+.faq{background:#eef4fa}
+.answers{display:grid;grid-template-columns:37% 55%;gap:8%;align-items:start}
+.answers button{margin-top:25px}
+.answers a{color:#075e9e;text-decoration:underline;white-space:nowrap}
+.answers details{border-bottom:1px solid #bdcddd;padding:19px 0}
+.answers details:first-child{border-top:1px solid #bdcddd}
+.answers summary{cursor:pointer;font-weight:bold;font-size:1.15rem}
+.answers summary::marker{color:#0368ad}
+.more{padding-block:34px;display:flex;flex-wrap:wrap;gap:15px 36px}
+.more a{margin:0}
+@media(max-width:780px){
+.service-intro,.answers,.choices{display:flex;flex-direction:column;gap:28px;align-items:stretch}
+.service-intro .picture{width:min(100%,440px);align-self:center}
+.service h1{font-size:clamp(2.35rem,10.3vw,4.2rem);max-width:16ch}
+.more{flex-direction:column}
+.choices article{padding-top:15px}
+.crumb{margin-bottom:18px}
+.choose .guide{margin-top:0}
+}
