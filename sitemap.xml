@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://printworld577.github.io/</loc></url>
-  <url><loc>https://printworld577.github.io/lanyard-printing-karachi.html</loc></url>
-  <url><loc>https://printworld577.github.io/flag-printing-karachi.html</loc></url>
-  <url><loc>https://printworld577.github.io/ribbon-keychains-karachi.html</loc></url>
+  <url>
+    <loc>https://printworld577.github.io/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://printworld577.github.io/lanyard-printing-karachi.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://printworld577.github.io/flag-printing-karachi.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://printworld577.github.io/ribbon-keychains-karachi.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
 </urlset>
