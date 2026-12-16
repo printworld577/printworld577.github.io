@@ -21,6 +21,17 @@
 .answers summary::marker{color:#0368ad}
 .more{padding-block:34px;display:flex;flex-wrap:wrap;gap:15px 36px}
 .more a{margin:0}
+.picture.id-photo,.picture.cap-photo,.picture.shirt-photo{background-image:url("products.webp");background-size:201% 201%}
+.picture.id-photo{background-position:100% 0}
+.picture.shirt-photo{background-position:0 100%}
+.picture.cap-photo{background-size:305% 305%;background-position:0 99%}
+.service h1 span{white-space:nowrap}
+.print-guides{display:flex;flex-wrap:wrap;align-items:center;gap:16px 34px;border-top:1px solid #d4e0ec;margin-top:30px;padding-top:21px}
+.print-guides .guide{margin:0}
+.products .fine{margin-top:20px}
+.service .actions .btn{white-space:nowrap}
+.service-intro>div:first-child{min-width:0}
+.answers summary{line-height:1.4}
 @media(max-width:780px){
 .service-intro,.answers,.choices{display:flex;flex-direction:column;gap:28px;align-items:stretch}
 .service-intro .picture{width:min(100%,440px);align-self:center}
@@ -29,4 +40,6 @@
 .choices article{padding-top:15px}
 .crumb{margin-bottom:18px}
 .choose .guide{margin-top:0}
+.print-guides{gap:16px;align-items:start;flex-direction:column}
+.service h1{max-width:100%}
 }
