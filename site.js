@@ -22,9 +22,15 @@ const widthField=one('#panel-width'), typeField=one('#panel-type');
 const quantity=one('#quantity'), notes=one('#specs'), flag=one('#flag-size');
 const flagKind=one('#flag-kind'), deskSize=one('#desk-size');
 const isTable=()=>['single-table-flag','dual-desk-flags'].includes(flagKind?.value);
+const isBunting=()=>flagKind?.value==='triangular-bunting';
 function updateFlagFields(){
   const row=one('#desk-row'), size=one('#measure-row');
   if(!row||!size||!deskSize)return;
+  const strip=product.value==='flags' && isBunting();
+  one('#quantity-label').textContent=strip?'Strips':'Quantity';
+  one('#measure-label').textContent=strip?'Length per strip':'Flag size';
+  flag.placeholder=strip?'e.g. 10 ft or 3 m':'Width × height, including units';
+  notes.placeholder=strip?'Triangle size, colours or deadline':'Colours, artwork or deadline';
   row.hidden=!isTable();
   size.hidden=isTable() && Boolean(deskSize.value);
 }
@@ -167,9 +173,9 @@ one('#form').addEventListener('submit',event=>{
   if(id==='flags'){
     if(flagKind?.value) rows.push('Style: '+flagKind.selectedOptions[0].textContent);
     const dimensions=isTable() && deskSize.value ? deskSize.value : flag.value.trim();
-    if(dimensions) rows.push('Flag size: '+dimensions);
+    if(dimensions) rows.push((isBunting()?'Length per strip: ':'Flag size: ')+dimensions);
   }
-  if(quantity.value) rows.push('Quantity: '+quantity.valueAsNumber);
+  if(quantity.value) rows.push((id==='flags' && isBunting()?'Number of strips: ':'Quantity: ')+quantity.valueAsNumber);
   if(notes.value.trim()) rows.push('Details: '+notes.value.trim());
   rows.push('Please confirm the price and collection date.');
   const body=encodeURIComponent(rows.join('\n'));

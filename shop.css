@@ -48,16 +48,19 @@
 .nav nav a[aria-current]{color:#45baff;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
 @media(min-width:901px) and (max-width:1080px){.nav nav{font-size:.92rem;gap:15px}.nav{gap:14px}.nav .brand{font-size:1.36rem}.nav .phone{font-size:.94rem}}
 #flag-field{display:grid;gap:11px}
+#form #quantity-label,#form #measure-label{font-weight:inherit;color:inherit}
 #form #flag-kind,#form #desk-size{width:100%}
 #form .fields>label{min-width:0}
 #form .fields{min-width:0}
 .panel-head{z-index:1}
 .home-cat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .home-cat-head a{margin-top:0}
-.flag-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.3%;margin:28px 0 0;padding-bottom:36px;border-bottom:1px solid #cedce8}
+.flag-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.7vw,28px);margin:28px 0 0;padding-bottom:36px;border-bottom:1px solid #cedce8}
+@media(min-width:761px) and (max-width:1024px){.flag-links{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
 .flag-links img{width:100%;height:auto;display:block;border-radius:12px;margin-bottom:18px}
-.flag-links h3{font-size:clamp(1.2rem,1.68vw,1.63rem)}
-.flag-links h3:after{content:" \2192";color:#0267b2;font-family:Arial,sans-serif}
+.flag-links h3{font-size:1.2rem;text-wrap:balance}
+@media(min-width:1025px){.flag-links h3{font-size:clamp(1.055rem,1.5vw,1.36rem)}}
+.flag-links h3:after{content:"\00a0\2192";color:#0267b2;font-family:Arial,sans-serif}
 .flag-links a:hover h3{color:#075e9e}
 .flag-links p{color:#47566b;margin-top:8px}
 @media(max-width:760px){

@@ -20,7 +20,7 @@
 .flag-filters button{border-radius:100px;padding:10px 16px;font-weight:600;line-height:1.25;font-size:.93rem;color:#34445b;border:1px solid #d3dde7}
 .flag-filters button:hover{background:#eff7ff;border-color:#6093c8}
 .flag-filters button[aria-pressed=true]{background:#09274c;color:#fff;border-color:#09274c}
-#flag-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px clamp(17px,1.7vw,28px)}
+#flag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(17px,1.7vw,28px)}
 #flag-grid article{display:flex;flex-direction:column;align-items:flex-start;position:relative;border-bottom:1px solid #d5dfeb;padding:0 0 12px;scroll-margin-top:12px}
 #flag-grid article:target img{outline:3px solid #169de8;outline-offset:3px}
 #flag-grid img{width:100%;height:auto;border-radius:12px;display:block;background:#d9e4ef}
@@ -67,6 +67,13 @@
 }
 @media(max-width:900px){
 #flag-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
+#flag-grid #triangular-bunting{grid-column:1/-1}
+@media(min-width:576px){
+#flag-grid #triangular-bunting{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-content:center}
+#flag-grid #triangular-bunting img{grid-row:1/4;align-self:center}
+#flag-grid #triangular-bunting h3{margin-top:0;align-self:end}
+#flag-grid #triangular-bunting .quote-link{margin-top:0}
+}
 .compare-wrap{gap:4%}
 }
 @media(max-width:760px){

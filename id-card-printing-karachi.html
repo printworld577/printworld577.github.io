@@ -120,8 +120,8 @@
 <link rel="preload" href="products.webp" as="image">
 <link rel="stylesheet" href="style.css?v=2">
 <script src="prices.js" defer></script>
-<script src="site.js?v=4" defer></script>
-<link rel="stylesheet" href="shop.css?v=4">
+<script src="site.js?v=5" defer></script>
+<link rel="stylesheet" href="shop.css?v=5">
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="defs" aria-hidden="true">
@@ -173,16 +173,16 @@
 <option value="lanyards">36-inch lanyards</option><option value="flags">Custom flags</option><option value="keychains">Ribbon keychains</option>
 <option value="ids" selected>ID cards</option><option value="cards">Visiting cards</option><option value="apparel">Shirts &amp; caps</option><option value="caps">Printed caps</option><option value="tshirts">Printed T-shirts</option><option value="displays">Standees &amp; posters</option><option value="other">Other printing</option>
 </select></label>
-<label>Quantity<input type="number" min="1" max="9999999" id="quantity" inputmode="numeric" placeholder="Qty"></label>
+<label><span id="quantity-label">Quantity</span><input type="number" min="1" max="9999999" id="quantity" inputmode="numeric" placeholder="Qty"></label>
 </div>
 <div class="fields" id="rib-fields">
 <label>Width<select id="panel-width"><option>16 mm</option><option>20 mm</option><option>25 mm</option></select></label>
 <label>Type<select id="panel-type"><option>Satin</option><option>Thick ribbon</option></select></label>
 </div>
 <div id="flag-field" hidden>
-<label>Flag style<select id="flag-kind" name="flag-kind"><option value="">Custom / help me choose</option><option value="single-table-flag">Single table flag</option><option value="dual-desk-flags">Dual table flags</option><option value="motorcycle-flag">Bike flag</option><option value="car-window-flag">Car flag</option><option value="hand-flag">Hand flag</option><option value="company-logo-flags">Custom pole flag</option><option value="feather-flag">Feather flag</option><option value="teardrop-flag">Teardrop flag</option></select></label>
+<label>Flag style<select id="flag-kind" name="flag-kind"><option value="">Custom / help me choose</option><option value="single-table-flag">Single table flag</option><option value="dual-desk-flags">Dual table flags</option><option value="triangular-bunting">Triangular bunting flags</option><option value="motorcycle-flag">Bike flag</option><option value="car-window-flag">Car flag</option><option value="hand-flag">Hand flag</option><option value="company-logo-flags">Custom pole flag</option><option value="feather-flag">Feather flag</option><option value="teardrop-flag">Teardrop flag</option></select></label>
 <label id="desk-row" hidden>Table flag size<select id="desk-size"><option value="4 × 3 inches">4 × 3 inches</option><option value="5 × 7 inches">5 × 7 inches</option><option value="">Other / not sure</option></select></label>
-<label id="measure-row">Flag size<input type="text" id="flag-size" maxlength="60" placeholder="Width × height, including units"></label>
+<label id="measure-row"><span id="measure-label">Flag size</span><input type="text" id="flag-size" maxlength="60" placeholder="Width × height, including units"></label>
 </div>
 <label>Notes <span>(optional)</span><textarea id="specs" rows="2" maxlength="600" placeholder="Colours, artwork or deadline"></textarea></label>
 <output id="estimate" aria-live="polite" hidden></output>
