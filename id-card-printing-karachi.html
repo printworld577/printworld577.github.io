@@ -120,8 +120,8 @@
 <link rel="preload" href="products.webp" as="image">
 <link rel="stylesheet" href="style.css?v=2">
 <script src="prices.js" defer></script>
-<script src="site.js?v=2" defer></script>
-<link rel="stylesheet" href="shop.css?v=3">
+<script src="site.js?v=4" defer></script>
+<link rel="stylesheet" href="shop.css?v=4">
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="defs" aria-hidden="true">
@@ -135,7 +135,7 @@
 </svg>
 <header><div class="wrap nav">
 <a class="brand" href="./" aria-label="Print World home"><img src="pw.svg" alt="" width="62" height="40">Print <span>World</span></a>
-<nav id="links" aria-label="Main"><a href="./#lanyards">Lanyards</a><a href="./#flags">Flags &amp; keychains</a><a href="./#products">More printing</a><a href="#contact">Contact</a></nav>
+<nav id="links" aria-label="Main"><a href="./#lanyards">Lanyards</a><a href="flag-printing-karachi.html">Flags</a><a href="ribbon-keychains-karachi.html">Keychains</a><a href="./#products">More printing</a><a href="#contact">Contact</a></nav>
 <a class="phone" href="tel:+923363454702"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#call"/></svg> 0336 3454702</a>
 <button class="toggle" type="button" aria-label="Show menu" aria-expanded="false" aria-controls="links"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#menu"/></svg></button>
 </div></header>
@@ -179,7 +179,11 @@
 <label>Width<select id="panel-width"><option>16 mm</option><option>20 mm</option><option>25 mm</option></select></label>
 <label>Type<select id="panel-type"><option>Satin</option><option>Thick ribbon</option></select></label>
 </div>
-<label id="flag-field" hidden>Flag size<input type="text" id="flag-size" maxlength="60" placeholder="Width × height, including units"></label>
+<div id="flag-field" hidden>
+<label>Flag style<select id="flag-kind" name="flag-kind"><option value="">Custom / help me choose</option><option value="single-table-flag">Single table flag</option><option value="dual-desk-flags">Dual table flags</option><option value="motorcycle-flag">Bike flag</option><option value="car-window-flag">Car flag</option><option value="hand-flag">Hand flag</option><option value="company-logo-flags">Custom pole flag</option><option value="feather-flag">Feather flag</option><option value="teardrop-flag">Teardrop flag</option></select></label>
+<label id="desk-row" hidden>Table flag size<select id="desk-size"><option value="4 × 3 inches">4 × 3 inches</option><option value="5 × 7 inches">5 × 7 inches</option><option value="">Other / not sure</option></select></label>
+<label id="measure-row">Flag size<input type="text" id="flag-size" maxlength="60" placeholder="Width × height, including units"></label>
+</div>
 <label>Notes <span>(optional)</span><textarea id="specs" rows="2" maxlength="600" placeholder="Colours, artwork or deadline"></textarea></label>
 <output id="estimate" aria-live="polite" hidden></output>
 <button class="btn send" type="submit" value="whatsapp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wa"/></svg> Continue to WhatsApp</button>

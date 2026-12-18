@@ -164,8 +164,8 @@
 <link rel="preload" href="print-world.webp?v=2" as="image">
 <link rel="stylesheet" href="style.css?v=2">
 <script src="prices.js" defer></script>
-<script src="site.js?v=2" defer></script>
-<link rel="stylesheet" href="shop.css?v=3">
+<script src="site.js?v=4" defer></script>
+<link rel="stylesheet" href="shop.css?v=4">
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="defs" aria-hidden="true">
@@ -179,7 +179,7 @@
 </svg>
 <header><div class="wrap nav">
 <a class="brand" href="#top" aria-label="Print World home"><img src="pw.svg" alt="" width="62" height="40">Print <span>World</span></a>
-<nav id="links" aria-label="Main"><a href="#lanyards">Lanyards</a><a href="#flags">Flags &amp; keychains</a><a href="#products">More printing</a><a href="#contact">Contact</a></nav>
+<nav id="links" aria-label="Main"><a href="#lanyards">Lanyards</a><a href="flag-printing-karachi.html">Flags</a><a href="ribbon-keychains-karachi.html">Keychains</a><a href="#products">More printing</a><a href="#contact">Contact</a></nav>
 <a class="phone" href="tel:+923363454702"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#call"/></svg> 0336 3454702</a>
 <button class="toggle" type="button" aria-label="Show menu" aria-expanded="false" aria-controls="links"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#menu"/></svg></button>
 </div></header>
@@ -189,8 +189,8 @@
 <div class="copy">
 <p class="location"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#pin"/></svg> Karimabad, Karachi</p>
 <h1 id="headline">Print World<br><span>Karachi</span><i>.</i></h1>
-<p class="intro">We print custom lanyards and ID card dori for schools, offices and events. Match your logo across ID cards, flags, caps and T-shirts.</p>
-<div class="actions"><button class="btn primary" type="button" data-ask=""><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wa"/></svg> Get a quote</button><a class="btn second" href="#lanyards">Explore lanyards</a></div>
+<p class="intro">We print custom lanyards and ID card dori for schools, offices and events. Add matching flags, ID cards, caps and T-shirts.</p>
+<div class="actions"><button class="btn primary" type="button" data-ask=""><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wa"/></svg> Get a quote</button><a class="btn second" href="flag-printing-karachi.html">Explore flags</a></div>
 </div>
 <div class="scene"><div class="angles"></div><div class="field"></div><img src="print-world.webp?v=2" width="1254" height="1254" fetchpriority="high" alt="Print World mockup of a branded navy polo and cap with full-length red and blue neck lanyards and ID cards"></div>
 </div></section>
@@ -211,14 +211,19 @@
 <a class="guide" href="lanyard-printing-karachi.html">Custom dori printing and ribbon widths <span aria-hidden="true">&rarr;</span></a>
 </div></section>
 <section id="flags" aria-labelledby="custom-heading"><div class="wrap">
-<h2 id="custom-heading">Flags &amp; ribbon keychains<i>.</i></h2>
+<div class="home-cat-head"><h2 id="custom-heading">Custom flags<i>.</i></h2><a href="flag-printing-karachi.html" class="guide">View all 8 flag styles &rarr;</a></div>
+<div class="flag-links">
+<a href="flag-printing-karachi.html#dual-desk-flags"><img width="762" height="508" src="dual-desk-flags.webp" loading="lazy" alt="Dual logo flags on a desk stand"><h3>Table &amp; desk flags</h3><p>Single or dual stands. Choose 4 × 3 or 5 × 7 inch flags.</p></a>
+<a href="flag-printing-karachi.html#motorcycle-flag"><img width="762" height="508" src="motorcycle-flag.webp" loading="lazy" alt="Custom motorcycle club flag on a rear rack"><h3>Bike &amp; car flags</h3><p>Take your club logo, tour name or team colours on the road.</p></a>
+<a href="flag-printing-karachi.html#feather-flag"><img width="762" height="508" src="feather-flag.webp" loading="lazy" alt="Tall printed feather flag at a shop entrance"><h3>Feather &amp; teardrop flags</h3><p>Mark a shop entrance, exhibition stand or outdoor event.</p></a>
+</div>
 <div class="duo">
 <article><div class="picture flag" role="img" aria-label="White and navy flags with printed Print World logos"></div><div>
-<h3>Custom flags</h3>
-<p>Order a custom jhanda for your school, sports team or shop. Send your logo, flag size and quantity for a quote.</p>
+<h3>Hand &amp; pole flags</h3>
+<p>Order hand flags for the crowd and a full-size jhanda for your school, club or company.</p>
 <p class="starting" data-price="flags" hidden></p>
 <button type="button" class="quick" data-ask="flags">Ask about flag printing</button>
-<a class="guide" href="flag-printing-karachi.html">Flag printing in Karachi <span aria-hidden="true">&rarr;</span></a></div></article>
+<a class="guide" href="flag-printing-karachi.html">Custom flag printing in Karachi <span aria-hidden="true">&rarr;</span></a></div></article>
 <article><div class="picture keys" role="img" aria-label="Short red, blue and navy printed ribbon loop keychains with metal rings"></div><div>
 <h3>Ribbon keychains</h3>
 <p>Turn your logo into a pocket-sized giveaway. Choose 16, 20 or 25 mm ribbon in satin or a thicker finish, with a metal key ring.</p>
@@ -264,7 +269,11 @@
 <label>Width<select id="panel-width"><option>16 mm</option><option>20 mm</option><option>25 mm</option></select></label>
 <label>Type<select id="panel-type"><option>Satin</option><option>Thick ribbon</option></select></label>
 </div>
-<label id="flag-field" hidden>Flag size<input type="text" id="flag-size" maxlength="60" placeholder="Width × height, including units"></label>
+<div id="flag-field" hidden>
+<label>Flag style<select id="flag-kind" name="flag-kind"><option value="">Custom / help me choose</option><option value="single-table-flag">Single table flag</option><option value="dual-desk-flags">Dual table flags</option><option value="motorcycle-flag">Bike flag</option><option value="car-window-flag">Car flag</option><option value="hand-flag">Hand flag</option><option value="company-logo-flags">Custom pole flag</option><option value="feather-flag">Feather flag</option><option value="teardrop-flag">Teardrop flag</option></select></label>
+<label id="desk-row" hidden>Table flag size<select id="desk-size"><option value="4 × 3 inches">4 × 3 inches</option><option value="5 × 7 inches">5 × 7 inches</option><option value="">Other / not sure</option></select></label>
+<label id="measure-row">Flag size<input type="text" id="flag-size" maxlength="60" placeholder="Width × height, including units"></label>
+</div>
 <label>Notes <span>(optional)</span><textarea id="specs" rows="2" maxlength="600" placeholder="Colours, artwork or deadline"></textarea></label>
 <output id="estimate" aria-live="polite" hidden></output>
 <button class="btn send" type="submit" value="whatsapp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wa"/></svg> Continue to WhatsApp</button>

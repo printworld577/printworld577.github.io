@@ -20,6 +20,38 @@ const one=selector=>document.querySelector(selector);
 const panel=one('#request'), launcher=one('#whatsapp'), product=one('#product');
 const widthField=one('#panel-width'), typeField=one('#panel-type');
 const quantity=one('#quantity'), notes=one('#specs'), flag=one('#flag-size');
+const flagKind=one('#flag-kind'), deskSize=one('#desk-size');
+const isTable=()=>['single-table-flag','dual-desk-flags'].includes(flagKind?.value);
+function updateFlagFields(){
+  const row=one('#desk-row'), size=one('#measure-row');
+  if(!row||!size||!deskSize)return;
+  row.hidden=!isTable();
+  size.hidden=isTable() && Boolean(deskSize.value);
+}
+flagKind?.addEventListener('change',()=>{ flag.value='';updateFlagFields(); });
+deskSize?.addEventListener('change', updateFlagFields);
+const catalogue=one('#catalogue');
+if(catalogue){
+  const filters=[...catalogue.querySelectorAll('[data-filter]')];
+  const cards=[...catalogue.querySelectorAll('[data-group]')];
+  function showGroup(group){
+    filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===group)));
+    cards.forEach(c=>c.hidden=group!=='all' && c.dataset.group!==group);
+    one('#result-count').textContent=cards.filter(c=>!c.hidden).length+' flag styles shown';
+  }
+  catalogue.querySelector('.flag-filters').hidden=false;
+  filters.forEach(b=>b.addEventListener('click',()=>showGroup(b.dataset.filter)));
+  function revealTarget(){
+    const target=cards.find(c=>'#'+c.id===location.hash);
+    if(target?.hidden){
+      showGroup('all');
+      target.scrollIntoView({block:'start'});
+    }
+  }
+  window.addEventListener('hashchange',revealTarget);
+}
+
+
 const selected={lanyards:['16 mm','Satin'],keychains:['16 mm','Satin']};
 const currency=new Intl.NumberFormat('en-PK',{maximumFractionDigits:2});
 const money=n=>'Rs. '+currency.format(n);
@@ -61,6 +93,7 @@ function showChoices(){
   one('#rib-fields').hidden=!selected[id];
   one('#flag-field').hidden=id!=='flags';
   if(selected[id]) [widthField.value,typeField.value]=selected[id];
+  updateFlagFields();
   refresh();
 }
 function syncChoice(){
@@ -92,6 +125,12 @@ function setPanel(open,source){
   if(open){
     lastButton=source||launcher;
     if(source?.dataset.ask)product.value=source.dataset.ask;
+    if (source?.dataset.flag) {
+      const requested=source.dataset.flag;
+      if(requested!==flagKind.value) flag.value='';
+      flagKind.value=requested;
+      if(source.dataset.size) deskSize.value=source.dataset.size;
+    }
     showChoices();
     showMenu(false);
   }
@@ -125,7 +164,11 @@ one('#form').addEventListener('submit',event=>{
   const name=product.selectedOptions[0].textContent;
   const rows=['Hello Print World, could I get a quote for '+name+'?'];
   if(selected[id]) rows.push('Ribbon: '+selected[id].join(' / '));
-  if(id==='flags'&&flag.value.trim()) rows.push('Flag size: '+flag.value.trim());
+  if(id==='flags'){
+    if(flagKind?.value) rows.push('Style: '+flagKind.selectedOptions[0].textContent);
+    const dimensions=isTable() && deskSize.value ? deskSize.value : flag.value.trim();
+    if(dimensions) rows.push('Flag size: '+dimensions);
+  }
   if(quantity.value) rows.push('Quantity: '+quantity.valueAsNumber);
   if(notes.value.trim()) rows.push('Details: '+notes.value.trim());
   rows.push('Please confirm the price and collection date.');
