@@ -71,3 +71,34 @@
 .flag-links p{font-size:.93rem;margin-top:0;line-height:1.42}
 }
 
+
+/* Custom printed lanyards and ID sets */
+.btn.order-green{color:white;background:#008449}
+.btn.order-green:hover{background:#006738}
+.btn.order-green .icon{width:23px;height:23px}
+.pw-prices{display:flex;gap:clamp(16px,2.25vw,36px);font-size:1rem;font-weight:700;margin-top:22px;line-height:1.3}
+.pw-prices>div+div{border-left:1px solid #899cb77a;padding-left:clamp(16px,2.25vw,36px)}
+.pw-prices span{display:block;font-weight:400;margin-top:4px;font-size:.9rem}
+.pw-prices strong{font:700 clamp(1.6rem,2.25vw,2.05rem)/1.3 var(--p);letter-spacing:-.055em;color:#0062ae;white-space:nowrap}
+.pair-link{color:#8bd8ff}
+.pair-link:hover{color:white}
+#form #panel-width,#form #lanyard-use{padding-right:22px;background-position:right 7px center}
+#form #rib-fields{grid-template-columns:minmax(91px,2fr) minmax(0,3.4fr)}
+@media(max-width:780px){
+.choose .pw-prices{order:3;margin:0}
+}
+@media(max-width:575px){
+.pw-prices{gap:16px;font-size:.94rem}
+.pw-prices span{font-size:.82rem}
+.pw-prices>div+div{padding-left:16px}
+.packages label:last-child{flex:1.23}
+.packages span{font-size:.92rem}
+}
+@media(max-width:365px){
+.pw-prices{gap:10px;font-size:.86rem}
+.pw-prices>div+div{padding-left:10px}
+.pw-prices span{font-size:.77rem}
+.pw-prices strong{font-size:1.37rem}
+.packages span{font-size:.82rem}
+#form select{font-size:.92rem;padding-left:6px}
+}

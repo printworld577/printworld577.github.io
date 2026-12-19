@@ -1,0 +1,113 @@
+/* Print World | Custom lanyard and ID catalogue */
+.lanyard-page header,.lanyard-hero{background:#030e25;color:#fff}
+.lanyard-hero{overflow:hidden}
+.ribbon-stage{position:relative;isolation:isolate}
+.ribbon-intro{width:51%;padding-block:clamp(42px,4.1vw,65px)}
+.ribbon-intro .location{color:#dceeff;font-size:.81rem;letter-spacing:.15em;margin-bottom:18px}
+.ribbon-intro h1{font-size:clamp(2.45rem,4.42vw,4.08rem);line-height:1.09;letter-spacing:-.055em}
+.ribbon-intro h1 span{white-space:nowrap;color:#39b8ff;background:none}
+.ribbon-intro .intro{margin-top:17px;color:#e0ecfb;font-size:clamp(1rem,1.38vw,1.2rem);max-width:43ch;line-height:1.48}
+.ribbon-intro .pw-prices strong{color:#ffdb63}
+.ribbon-intro .intro a{color:#acdeff;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.ribbon-intro .intro a:hover{color:#fff}
+.ribbon-intro .pw-prices span{color:#e5edfb}
+.ribbon-intro .actions,.kit-side .actions{margin-top:22px;flex-wrap:wrap}
+.ribbon-intro .actions .btn,.kit-side .btn{min-height:50px;font-size:1rem;padding-inline:21px}
+.ribbon-intro .second{box-shadow:inset 0 0 0 1px #99accb}
+.ribbon-hero-image{height:100%;position:absolute;z-index:-1;left:45%;top:0;width:63%;object-fit:cover;object-position:37% center;mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 98%,transparent)}
+@media(min-width:1464px){.ribbon-hero-image{mask-image:linear-gradient(90deg,transparent,#000 14%,#000 88%,transparent);object-fit:contain}}
+.lanyard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(17px,2vw,32px)}
+.lanyard-grid article{display:flex;flex-direction:column;align-items:flex-start;border-bottom:1px solid #d3dfed;padding-bottom:10px;position:relative}
+.lanyard-grid article:target{outline:3px solid #077ccc;outline-offset:5px}
+.lanyard-grid img,.existing-photo{width:100%;height:auto;display:block;aspect-ratio:1;object-fit:cover;border-radius:12px;background-color:#d9e4ef}
+.lanyard-grid .existing-photo{background-repeat:no-repeat;background-position:center;background-size:201% 201%}
+#company-neck-straps .existing-photo{background-image:url("ribbons.webp");background-position:0 0}
+#staff-id-set .existing-photo{background-image:url("products.webp");background-position:100% 0}
+@media(min-width:901px){
+.lanyard-grid:has(article[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+.lanyard-grid:has(article[hidden]) article{display:grid;grid-template-columns:44% 1fr;align-content:center;align-items:center;gap:0 20px;padding-bottom:24px}
+.lanyard-grid:has(article[hidden]) article>:first-child{grid-row:1 / 4;align-self:center}
+.lanyard-grid:has(article[hidden]) h3{margin:0;align-self:end}
+.lanyard-grid:has(article[hidden]) p{align-self:center}
+.lanyard-grid:has(article[hidden]) button{align-self:start;margin:0}
+}
+.lanyard-grid h3{margin-top:18px;font-size:clamp(1.15rem,1.58vw,1.46rem);line-height:1.2}
+.lanyard-grid p,.width-side p,.terms{color:#43526a;line-height:1.52;margin:10px 0}
+.lanyard-grid .quote-link{gap:6px}
+.lanyard-grid .quote-link span{font-size:1.25rem;line-height:1}
+.order-band{background:#ecf4fd;padding-block:clamp(38px,5vw,78px)}
+.order-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7.5%;align-items:center}
+.width-side h2{font-size:clamp(2rem,2.75vw,2.74rem)}
+.width-side p{font-size:1.06rem;max-width:47ch}
+.width-picker div{gap:12px}
+.width-picker label{flex:1;min-width:0}
+.width-picker span{overflow:hidden;padding:0 0 12px;background:white;min-width:0}
+.width-picker img{width:100%;display:block;height:auto;margin-bottom:10px}
+.width-picker input:checked+span{box-shadow:0 0 0 2px #087bd1;background:#fff}
+.width-picker input:checked+span:after{content:"  \2713"}
+.kit-side{min-width:0}
+.kit-side img{display:block;width:100%;height:auto;border-radius:10px}
+.kit-side .packages label{flex:1}
+.kit-side .packages span{background:white}
+.kit-side .rate-note{margin-top:14px;color:#063d6e;font-weight:bold}
+.kit-side .terms{margin:5px 0 0;font-size:.96rem}
+.kit-side .quote-link{position:relative}
+.kit-side .actions{gap:16px}
+.lanyard-page .faq{background:#fff}
+.lanyard-page .more{border-top:1px solid #d5dfeb}
+.lanyard-page .answers summary{font-size:1.08rem}
+@media(max-width:1080px){
+.ribbon-hero-image{object-position:26% center;left:46%;width:64%}
+.ribbon-intro .actions .btn,.kit-side .btn{padding-inline:14px;font-size:.95rem}
+.kit-side .packages span{padding-inline:7px;font-size:.92rem}
+.order-inner{gap:5%}
+}
+@media(min-width:761px) and (max-width:960px){
+.ribbon-hero-image{left:45%;object-fit:contain;width:63%;mask-image:linear-gradient(90deg,transparent 0,#000 15%,#000 97%,transparent),linear-gradient(0deg,transparent 8%,#000 25%,#000 74%,transparent 94%);mask-composite:intersect}
+.ribbon-intro .actions .btn{padding-inline:12px;font-size:.92rem}
+.ribbon-intro .actions{gap:9px}
+.ribbon-intro h1{font-size:4.54vw}
+.width-side .eyebrow{letter-spacing:.06em}
+}
+@media(max-width:900px){
+.lanyard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+}
+@media(max-width:760px){
+.ribbon-stage{display:flex;flex-direction:column}
+.ribbon-intro{width:100%;padding:32px 0 0}
+.ribbon-intro h1{font-size:clamp(1.87rem,9.35vw,3.12rem)}
+.ribbon-intro .location{font-size:.75rem;margin-bottom:14px}
+.ribbon-intro .intro{width:100%;margin-top:13px}
+.ribbon-intro .pw-prices{margin-top:17px}
+.ribbon-intro .actions{margin-top:19px}
+.ribbon-intro .actions .btn{padding-inline:14px;min-height:46px;gap:7px}
+.ribbon-hero-image{position:relative;left:-5.555%;height:auto;width:111.11%;margin-top:5px;max-height:370px;object-position:50% 63%;mask-image:linear-gradient(transparent 0,#000 14%)}
+.order-inner{grid-template-columns:1fr;gap:26px}
+.width-side .eyebrow{font-size:.78rem}
+.kit-side .actions{margin-top:14px}
+.width-picker div{gap:10px}
+.width-picker span{padding-bottom:9px}
+.width-picker img{margin-bottom:8px}
+}
+@media(max-width:575px){
+.lanyard-grid{gap:20px 13px}
+.lanyard-grid h3{font-size:1.09rem;margin-top:13px}
+.lanyard-grid p{font-size:.92rem;margin:7px 0 5px;line-height:1.45}
+.lanyard-grid img,.existing-photo{border-radius:8px}
+.lanyard-grid article{padding-bottom:5px}
+.lanyard-page .cat-head h2{font-size:clamp(1.6rem,6.9vw,2rem)}
+.lanyard-page .flag-filters{gap:7px}
+.kit-side .actions{gap:12px}
+.kit-side .btn,.kit-side .quote-link{font-size:.92rem}
+.kit-side .btn{min-height:46px;padding-inline:13px}
+.kit-side .packages label:last-child{flex:1.24}
+.width-side p{font-size:1rem}
+}
+@media(max-width:370px){
+.lanyard-grid{grid-template-columns:1fr}
+.ribbon-intro .actions .btn{font-size:.87rem;padding-inline:8px}
+.kit-side .packages span{font-size:.82rem}
+.kit-side .actions{gap:7px}
+.kit-side .btn,.kit-side .quote-link{font-size:.85rem}
+.width-picker span{font-size:.91rem}
+}

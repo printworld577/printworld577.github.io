@@ -261,8 +261,8 @@
 <link rel="preload" href="karachi-custom-flag-printing.webp" as="image">
 <link rel="stylesheet" href="style.css?v=2">
 <script src="prices.js" defer></script>
-<script src="site.js?v=5" defer></script>
-<link rel="stylesheet" href="shop.css?v=5">
+<script src="site.js?v=6" defer></script>
+<link rel="stylesheet" href="shop.css?v=6">
 <link rel="stylesheet" href="flag-catalogue.css?v=2">
 </head>
 <body id="top" class="flag-page">
@@ -279,7 +279,7 @@
 </svg>
 <header><div class="wrap nav">
 <a class="brand" href="./" aria-label="Print World home"><img src="pw.svg" alt="" width="62" height="40">Print <span>World</span></a>
-<nav id="links" aria-label="Main"><a href="./#lanyards">Lanyards</a><a href="#catalogue" aria-current="page">Flags</a><a href="ribbon-keychains-karachi.html">Keychains</a><a href="./#products">More printing</a><a href="#contact">Contact</a></nav>
+<nav id="links" aria-label="Main"><a href="lanyard-printing-karachi.html">Lanyards</a><a href="#catalogue" aria-current="page">Flags</a><a href="ribbon-keychains-karachi.html">Keychains</a><a href="./#products">More printing</a><a href="#contact">Contact</a></nav>
 <a class="phone" href="tel:+923363454702"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#call"/></svg> 0336 3454702</a>
 <button class="toggle" type="button" aria-label="Show menu" aria-expanded="false" aria-controls="links"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#menu"/></svg></button>
 </div></header>
@@ -384,14 +384,15 @@
 <form id="form">
 <div class="fields">
 <label>Product<select id="product" name="product">
-<option value="lanyards">36-inch lanyards</option><option value="flags" selected>Custom flags</option><option value="keychains">Ribbon keychains</option>
+<option value="lanyards">36-inch lanyards</option><option value="lanyard-set">ID card + lanyard</option><option value="flags" selected>Custom flags</option><option value="keychains">Ribbon keychains</option>
 <option value="ids">ID cards</option><option value="cards">Visiting cards</option><option value="apparel">Shirts &amp; caps</option><option value="caps">Printed caps</option><option value="tshirts">Printed T-shirts</option><option value="displays">Standees &amp; posters</option><option value="other">Other printing</option>
 </select></label>
 <label><span id="quantity-label">Quantity</span><input type="number" min="1" max="9999999" id="quantity" inputmode="numeric" placeholder="Qty"></label>
 </div>
 <div class="fields" id="rib-fields">
 <label>Width<select id="panel-width"><option>16 mm</option><option>20 mm</option><option>25 mm</option></select></label>
-<label>Type<select id="panel-type"><option>Satin</option><option>Thick ribbon</option></select></label>
+<label id="use-label" hidden>For<select id="lanyard-use"><option value="">Choose a use</option><option value="schools">School</option><option value="travel">Travel group</option><option value="office">Office or event</option><option value="other">Other</option></select></label>
+<label id="type-label">Type<select id="panel-type"><option>Satin</option><option>Thick ribbon</option></select></label>
 </div>
 <div id="flag-field" hidden>
 <label>Flag style<select id="flag-kind" name="flag-kind"><option value="">Custom / help me choose</option><option value="single-table-flag">Single table flag</option><option value="dual-desk-flags">Dual table flags</option><option value="triangular-bunting">Triangular bunting flags</option><option value="motorcycle-flag">Bike flag</option><option value="car-window-flag">Car flag</option><option value="hand-flag">Hand flag</option><option value="company-logo-flags">Custom pole flag</option><option value="feather-flag">Feather flag</option><option value="teardrop-flag">Teardrop flag</option></select></label>
@@ -400,6 +401,6 @@
 </div>
 <label>Notes <span>(optional)</span><textarea id="specs" rows="2" maxlength="600" placeholder="Colours, artwork or deadline"></textarea></label>
 <output id="estimate" aria-live="polite" hidden></output>
-<button class="btn send" type="submit" value="whatsapp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wa"/></svg> Continue to WhatsApp</button>
+<button class="btn send" type="submit" value="whatsapp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wa"/></svg> <span id="send-text">Continue to WhatsApp</span></button>
 <div class="alternatives"><a href="https://wa.me/923363454702" target="_blank" rel="noopener noreferrer">Chat directly</a><button type="submit" value="email"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#mail"/></svg> Email instead</button></div>
 </form></aside></div></body></html>

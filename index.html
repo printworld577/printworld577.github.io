@@ -164,8 +164,8 @@
 <link rel="preload" href="print-world.webp?v=2" as="image">
 <link rel="stylesheet" href="style.css?v=2">
 <script src="prices.js" defer></script>
-<script src="site.js?v=5" defer></script>
-<link rel="stylesheet" href="shop.css?v=5">
+<script src="site.js?v=6" defer></script>
+<link rel="stylesheet" href="shop.css?v=6">
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="defs" aria-hidden="true">
@@ -179,7 +179,7 @@
 </svg>
 <header><div class="wrap nav">
 <a class="brand" href="#top" aria-label="Print World home"><img src="pw.svg" alt="" width="62" height="40">Print <span>World</span></a>
-<nav id="links" aria-label="Main"><a href="#lanyards">Lanyards</a><a href="flag-printing-karachi.html">Flags</a><a href="ribbon-keychains-karachi.html">Keychains</a><a href="#products">More printing</a><a href="#contact">Contact</a></nav>
+<nav id="links" aria-label="Main"><a href="lanyard-printing-karachi.html">Lanyards</a><a href="flag-printing-karachi.html">Flags</a><a href="ribbon-keychains-karachi.html">Keychains</a><a href="#products">More printing</a><a href="#contact">Contact</a></nav>
 <a class="phone" href="tel:+923363454702"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#call"/></svg> 0336 3454702</a>
 <button class="toggle" type="button" aria-label="Show menu" aria-expanded="false" aria-controls="links"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#menu"/></svg></button>
 </div></header>
@@ -197,18 +197,21 @@
 <section id="lanyards" class="wrap special" aria-labelledby="lan-title">
 <div class="showcase">
 <div class="picture whole" id="ribbon-picture" role="img" aria-label="Two full-length neck lanyards with logos printed along the entire ribbon and silver clips"></div>
-<div class="picture-tabs" role="group" aria-label="Lanyard photos"><button type="button" data-view="whole" aria-pressed="true">Full length</button><button type="button" data-view="detail" aria-pressed="false">Fabric detail</button></div>
+<div class="picture-tabs" role="group" aria-label="Lanyard photos"><button type="button" data-view="whole" aria-pressed="true">Full length</button><button type="button" data-view="detail" aria-pressed="false">Print detail</button></div>
 </div>
 <div class="choose">
 <div class="eyebrow">Our speciality</div>
 <h2 id="lan-title">36-inch custom lanyards<i>.</i></h2>
-<p>Print your school crest, company logo or event name along the full ID card ribbon. Choose smooth satin for a soft sheen or a thicker ribbon for a firmer feel.</p>
+<p>Print your school crest, agency name or company logo along the full ID card ribbon. Free designing included.</p>
+<div class="pw-prices">
+<div>Lanyard only<span>from <strong>Rs 50</strong> each</span></div>
+<div>ID card + lanyard<span>from <strong>Rs 99</strong> per set</span></div>
+</div>
 <fieldset class="option-group"><legend>Ribbon width</legend><div><label><input type="radio" name="width" value="16 mm" checked><span>16 mm</span></label><label><input type="radio" name="width" value="20 mm" ><span>20 mm</span></label><label><input type="radio" name="width" value="25 mm" ><span>25 mm</span></label></div></fieldset>
-<fieldset class="option-group"><legend>Ribbon type</legend><div><label><input type="radio" name="fabric" value="Satin" checked><span>Satin</span></label><label><input type="radio" name="fabric" value="Thick ribbon" ><span>Thick ribbon</span></label></div></fieldset>
-<p class="selling">We aim to offer Karachi’s lowest prices on fully printed lanyards. Tell us how many you need for our best rate.</p>
-<p data-price="lanyards" class="starting" aria-live="polite" hidden></p>
-<button type="button" class="btn primary" data-ask="lanyards"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wa"/></svg> Get a lanyard quote</button>
-<a class="guide" href="lanyard-printing-karachi.html">Custom dori printing and ribbon widths <span aria-hidden="true">&rarr;</span></a>
+<fieldset class="option-group packages"><legend>Choose your order</legend><div><label><input type="radio" name="pack" value="lanyards" checked><span>Lanyard only</span></label><label><input type="radio" name="pack" value="lanyard-set"><span>ID card + lanyard</span></label></div></fieldset>
+<p class="selling">Final price depends on quantity, ribbon width and fittings.</p>
+<button class="btn order-green" type="button" data-ask="lanyards" data-current-order><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wa"/></svg> Order Now</button>
+<a class="guide" href="lanyard-printing-karachi.html">Explore lanyards and ID card sets &rarr;</a>
 </div></section>
 <section id="flags" aria-labelledby="custom-heading"><div class="wrap">
 <div class="home-cat-head"><h2 id="custom-heading">Custom flags<i>.</i></h2><a href="flag-printing-karachi.html" class="guide">View all 9 flag styles &rarr;</a></div>
@@ -261,14 +264,15 @@
 <form id="form">
 <div class="fields">
 <label>Product<select id="product" name="product">
-<option value="lanyards">36-inch lanyards</option><option value="flags">Custom flags</option><option value="keychains">Ribbon keychains</option>
+<option value="lanyards">36-inch lanyards</option><option value="lanyard-set">ID card + lanyard</option><option value="flags">Custom flags</option><option value="keychains">Ribbon keychains</option>
 <option value="ids">ID cards</option><option value="cards">Visiting cards</option><option value="apparel">Shirts &amp; caps</option><option value="caps">Printed caps</option><option value="tshirts">Printed T-shirts</option><option value="displays">Standees &amp; posters</option><option value="other">Other printing</option>
 </select></label>
 <label><span id="quantity-label">Quantity</span><input type="number" min="1" max="9999999" id="quantity" inputmode="numeric" placeholder="Qty"></label>
 </div>
 <div class="fields" id="rib-fields">
 <label>Width<select id="panel-width"><option>16 mm</option><option>20 mm</option><option>25 mm</option></select></label>
-<label>Type<select id="panel-type"><option>Satin</option><option>Thick ribbon</option></select></label>
+<label id="use-label" hidden>For<select id="lanyard-use"><option value="">Choose a use</option><option value="schools">School</option><option value="travel">Travel group</option><option value="office">Office or event</option><option value="other">Other</option></select></label>
+<label id="type-label">Type<select id="panel-type"><option>Satin</option><option>Thick ribbon</option></select></label>
 </div>
 <div id="flag-field" hidden>
 <label>Flag style<select id="flag-kind" name="flag-kind"><option value="">Custom / help me choose</option><option value="single-table-flag">Single table flag</option><option value="dual-desk-flags">Dual table flags</option><option value="triangular-bunting">Triangular bunting flags</option><option value="motorcycle-flag">Bike flag</option><option value="car-window-flag">Car flag</option><option value="hand-flag">Hand flag</option><option value="company-logo-flags">Custom pole flag</option><option value="feather-flag">Feather flag</option><option value="teardrop-flag">Teardrop flag</option></select></label>
@@ -277,6 +281,6 @@
 </div>
 <label>Notes <span>(optional)</span><textarea id="specs" rows="2" maxlength="600" placeholder="Colours, artwork or deadline"></textarea></label>
 <output id="estimate" aria-live="polite" hidden></output>
-<button class="btn send" type="submit" value="whatsapp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wa"/></svg> Continue to WhatsApp</button>
+<button class="btn send" type="submit" value="whatsapp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wa"/></svg> <span id="send-text">Continue to WhatsApp</span></button>
 <div class="alternatives"><a href="https://wa.me/923363454702" target="_blank" rel="noopener noreferrer">Chat directly</a><button type="submit" value="email"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#mail"/></svg> Email instead</button></div>
 </form></aside></div></body></html>

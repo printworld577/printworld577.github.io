@@ -120,8 +120,8 @@
 <link rel="preload" href="products.webp" as="image">
 <link rel="stylesheet" href="style.css?v=2">
 <script src="prices.js" defer></script>
-<script src="site.js?v=5" defer></script>
-<link rel="stylesheet" href="shop.css?v=5">
+<script src="site.js?v=6" defer></script>
+<link rel="stylesheet" href="shop.css?v=6">
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="defs" aria-hidden="true">
@@ -135,7 +135,7 @@
 </svg>
 <header><div class="wrap nav">
 <a class="brand" href="./" aria-label="Print World home"><img src="pw.svg" alt="" width="62" height="40">Print <span>World</span></a>
-<nav id="links" aria-label="Main"><a href="./#lanyards">Lanyards</a><a href="flag-printing-karachi.html">Flags</a><a href="ribbon-keychains-karachi.html">Keychains</a><a href="./#products">More printing</a><a href="#contact">Contact</a></nav>
+<nav id="links" aria-label="Main"><a href="lanyard-printing-karachi.html">Lanyards</a><a href="flag-printing-karachi.html">Flags</a><a href="ribbon-keychains-karachi.html">Keychains</a><a href="./#products">More printing</a><a href="#contact">Contact</a></nav>
 <a class="phone" href="tel:+923363454702"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#call"/></svg> 0336 3454702</a>
 <button class="toggle" type="button" aria-label="Show menu" aria-expanded="false" aria-controls="links"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#menu"/></svg></button>
 </div></header>
@@ -144,7 +144,7 @@
 <div><div class="crumb"><a href="./">Print World</a> / ID card printing</div>
 <h1>Photo ID card printing <span>in Karachi</span><i>.</i></h1>
 <p class="intro">Print photo ID cards for students, teachers and office staff. Use one design across your school or company, with a different name, photo and number on each card.</p>
-<div class="actions"><button class="btn primary" type="button" data-ask="ids">Get an ID card quote</button><a class="btn second" href="#guide">View guide</a></div></div>
+<div class="actions"><button class="btn primary" type="button" data-ask="ids">Get an ID card quote</button><a class="btn second" href="#guide">View guide</a></div><a class="guide pair-link" href="lanyard-printing-karachi.html#packages">ID card + lanyard from Rs 99 per set &rarr;</a></div>
 <div class="picture id-photo" role="img" aria-label="Blue and white Print World ID cards with matching printed neck straps"></div></div></section>
 <section class="wrap sizes" id="guide"><div class="eyebrow">Ordering guide</div><h2>Preparing a batch of photo ID cards</h2>
 <div class="choices"><article><h3>Choose a layout</h3><p>Try the longest name on your list first. A school card needs room for the class and roll number. An employee card may need a department and job title instead.</p></article><article><h3>Match photos by number</h3><p>Use the roll number or employee code as the photo filename. For example, match 0042.jpg to row 0042 in your spreadsheet. Save the codes as text to keep leading zeros.</p></article><article><h3>Check the holder</h3><p>Tell us whether the card sits upright or sideways in its holder. Leave space at the top for the clip so it does not cover a name or photograph.</p></article></div></section>
@@ -170,14 +170,15 @@
 <form id="form">
 <div class="fields">
 <label>Product<select id="product" name="product">
-<option value="lanyards">36-inch lanyards</option><option value="flags">Custom flags</option><option value="keychains">Ribbon keychains</option>
+<option value="lanyards">36-inch lanyards</option><option value="lanyard-set">ID card + lanyard</option><option value="flags">Custom flags</option><option value="keychains">Ribbon keychains</option>
 <option value="ids" selected>ID cards</option><option value="cards">Visiting cards</option><option value="apparel">Shirts &amp; caps</option><option value="caps">Printed caps</option><option value="tshirts">Printed T-shirts</option><option value="displays">Standees &amp; posters</option><option value="other">Other printing</option>
 </select></label>
 <label><span id="quantity-label">Quantity</span><input type="number" min="1" max="9999999" id="quantity" inputmode="numeric" placeholder="Qty"></label>
 </div>
 <div class="fields" id="rib-fields">
 <label>Width<select id="panel-width"><option>16 mm</option><option>20 mm</option><option>25 mm</option></select></label>
-<label>Type<select id="panel-type"><option>Satin</option><option>Thick ribbon</option></select></label>
+<label id="use-label" hidden>For<select id="lanyard-use"><option value="">Choose a use</option><option value="schools">School</option><option value="travel">Travel group</option><option value="office">Office or event</option><option value="other">Other</option></select></label>
+<label id="type-label">Type<select id="panel-type"><option>Satin</option><option>Thick ribbon</option></select></label>
 </div>
 <div id="flag-field" hidden>
 <label>Flag style<select id="flag-kind" name="flag-kind"><option value="">Custom / help me choose</option><option value="single-table-flag">Single table flag</option><option value="dual-desk-flags">Dual table flags</option><option value="triangular-bunting">Triangular bunting flags</option><option value="motorcycle-flag">Bike flag</option><option value="car-window-flag">Car flag</option><option value="hand-flag">Hand flag</option><option value="company-logo-flags">Custom pole flag</option><option value="feather-flag">Feather flag</option><option value="teardrop-flag">Teardrop flag</option></select></label>
@@ -186,6 +187,6 @@
 </div>
 <label>Notes <span>(optional)</span><textarea id="specs" rows="2" maxlength="600" placeholder="Colours, artwork or deadline"></textarea></label>
 <output id="estimate" aria-live="polite" hidden></output>
-<button class="btn send" type="submit" value="whatsapp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wa"/></svg> Continue to WhatsApp</button>
+<button class="btn send" type="submit" value="whatsapp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wa"/></svg> <span id="send-text">Continue to WhatsApp</span></button>
 <div class="alternatives"><a href="https://wa.me/923363454702" target="_blank" rel="noopener noreferrer">Chat directly</a><button type="submit" value="email"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#mail"/></svg> Email instead</button></div>
 </form></aside></div></body></html>

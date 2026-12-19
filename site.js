@@ -43,7 +43,7 @@ if(catalogue){
   function showGroup(group){
     filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===group)));
     cards.forEach(c=>c.hidden=group!=='all' && c.dataset.group!==group);
-    one('#result-count').textContent=cards.filter(c=>!c.hidden).length+' flag styles shown';
+    one('#result-count').textContent=cards.filter(c=>!c.hidden).length+' '+(catalogue.dataset.item||'flag styles')+' shown';
   }
   catalogue.querySelector('.flag-filters').hidden=false;
   filters.forEach(b=>b.addEventListener('click',()=>showGroup(b.dataset.filter)));
@@ -58,16 +58,43 @@ if(catalogue){
 }
 
 
-const selected={lanyards:['16 mm','Satin'],keychains:['16 mm','Satin']};
+const isLanyard=id=>id==='lanyards'||id==='lanyard-set';
+const useField=one('#lanyard-use');
+const lanyard={width:'16 mm',pack:'lanyards'};
+const keychain={width:'16 mm',kind:'Satin'};
+const quoteParams=new URLSearchParams(location.search);
+const priority=quoteParams.get('utm_content')==='website_quote';
+const orderLink=one('#send-ribbon');
+function lanyardMessage(){
+  const item=lanyard.pack==='lanyard-set'?'ID cards with matching 36-inch lanyards':'36-inch custom printed lanyards';
+  const rows=['Hello Print World, I would like to order '+item+'.','Ribbon width: '+lanyard.width];
+  if(useField.value)rows.push('For: '+useField.selectedOptions[0].textContent);
+  if(quantity.value && quantity.validity.valid)rows.push('Quantity: '+quantity.valueAsNumber);
+  if(notes.value.trim())rows.push('Details: '+notes.value.trim());
+  rows.push('Please confirm the price and collection date.',priority?'Priority quote request via website':'Print World website enquiry');
+  return rows;
+}
+function updateOrderLink(){
+  if(orderLink)orderLink.href='https://wa.me/923363454702?text='+encodeURIComponent(lanyardMessage().join('\n'));
+}
+function mirrorLanyard(){
+  document.querySelectorAll('input[name="width"],input[name="pack"]').forEach(input=>{
+    input.checked=input.value===lanyard[input.name];
+  });
+  const summary=one('[data-order-note]');
+  if(summary)summary.textContent=lanyard.width+' · '+(lanyard.pack==='lanyard-set'?'ID card + lanyard':'Lanyard only');
+  updateOrderLink();
+}
 const currency=new Intl.NumberFormat('en-PK',{maximumFractionDigits:2});
 const money=n=>'Rs. '+currency.format(n);
 const sheet=window.printRates||{};
 function rates(id,eachVariant=false) {
   let rows=sheet[id]||[];
-  if(selected[id]){
-    const [size,kind]=selected[id];
-    rows=eachVariant ? Object.values(rows).flatMap(widths=>Object.values(widths).flat()) : rows[size]?.[kind]||[];
+  if(id==='keychains'){
+    rows=eachVariant ? Object.values(rows).flatMap(widths=>Object.values(widths).flat()) : rows[keychain.width]?.[keychain.kind]||[];
   }
+  // Lanyard rates are width-only. Never assume a rate for a hidden finish.
+  if(isLanyard(id)) rows=Array.isArray(rows[lanyard.width]) ? rows[lanyard.width] : [];
   return rows.filter(t=>t&&Number.isInteger(t.min)&&t.min>0&&Number.isFinite(t.price)&&t.price>0).sort((a,b)=>b.min-a.min);
 }
 function priceLabel(place,text){
@@ -96,30 +123,45 @@ function refresh(){
 }
 function showChoices(){
   const id=product.value;
-  one('#rib-fields').hidden=!selected[id];
+  const ribbon=isLanyard(id);
+  one('#rib-fields').hidden=!ribbon && id!=='keychains';
+  one('#type-label').hidden=id!=='keychains';
+  one('#use-label').hidden=!ribbon;
   one('#flag-field').hidden=id!=='flags';
-  if(selected[id]) [widthField.value,typeField.value]=selected[id];
+  one('#send-text').textContent=ribbon?'Order Now':'Continue to WhatsApp';
+  if(ribbon){
+    lanyard.pack=id;
+    widthField.value=lanyard.width;
+    mirrorLanyard();
+  }else if(id==='keychains'){
+    widthField.value=keychain.width;
+    typeField.value=keychain.kind;
+  }
   updateFlagFields();
   refresh();
 }
 function syncChoice(){
-  selected[product.value]=[widthField.value,typeField.value];
-  if(product.value==='lanyards'){
-    document.querySelectorAll('.choose input[type=radio]').forEach(el=>{
-      el.checked=el.value===(el.name==='width'?widthField.value:typeField.value);
-    });
+  if(isLanyard(product.value)){
+    lanyard.width=widthField.value;
+    mirrorLanyard();
+  }else if(product.value==='keychains'){
+    keychain.width=widthField.value;
+    keychain.kind=typeField.value;
   }
   refresh();
 }
-document.querySelectorAll('.choose input[type=radio]').forEach(el=>el.addEventListener('change',()=>{
-  selected.lanyards=[one('[name=width]:checked').value,one('[name=fabric]:checked').value];
-  product.value='lanyards';
+document.querySelectorAll('input[name="width"],input[name="pack"]').forEach(input=>input.addEventListener('change',()=>{
+  lanyard[input.name]=input.value;
+  product.value=lanyard.pack;
   showChoices();
 }));
+useField.addEventListener('change',updateOrderLink);
+quantity.addEventListener('input',updateOrderLink);
+notes.addEventListener('input',updateOrderLink);
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
   const preview=one('#ribbon-picture');
   preview.className='picture '+button.dataset.view;
-  preview.setAttribute('aria-label',button.dataset.view==='whole'?'Two full-length printed neck lanyards with silver clips':'Close-up of satin and thicker printed ribbons with silver fastenings');
+  preview.setAttribute('aria-label',button.dataset.view==='whole'?'Two full-length printed neck lanyards with silver clips':'Close-up of custom printed ribbons with silver fastenings');
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
 }));
 product.addEventListener('change',showChoices);
@@ -130,7 +172,9 @@ let lastButton=launcher;
 function setPanel(open,source){
   if(open){
     lastButton=source||launcher;
-    if(source?.dataset.ask)product.value=source.dataset.ask;
+    if(source?.hasAttribute('data-current-order'))product.value=lanyard.pack;
+    else if(source?.dataset.ask)product.value=source.dataset.ask;
+    if(source?.dataset.use)useField.value=source.dataset.use;
     if (source?.dataset.flag) {
       const requested=source.dataset.flag;
       if(requested!==flagKind.value) flag.value='';
@@ -162,22 +206,24 @@ document.addEventListener('keydown',event=>{
   if(!panel.hidden&&event.key==='Escape')setPanel(false);
 });
 document.addEventListener('click',event=>{
-  if(!panel.hidden&&!event.target.closest('.contact-dock,[data-ask],.choose'))setPanel(false);
+  if(!panel.hidden&&!event.target.closest('.contact-dock,[data-ask],.choose,.order-band'))setPanel(false);
 });
 one('#form').addEventListener('submit',event=>{
   event.preventDefault();
   const id=product.value;
   const name=product.selectedOptions[0].textContent;
-  const rows=['Hello Print World, could I get a quote for '+name+'?'];
-  if(selected[id]) rows.push('Ribbon: '+selected[id].join(' / '));
+  const rows=isLanyard(id)?lanyardMessage():['Hello Print World, could I get a quote for '+name+'?'];
+  if(id==='keychains') rows.push('Ribbon: '+keychain.width+' / '+keychain.kind);
   if(id==='flags'){
     if(flagKind?.value) rows.push('Style: '+flagKind.selectedOptions[0].textContent);
     const dimensions=isTable() && deskSize.value ? deskSize.value : flag.value.trim();
     if(dimensions) rows.push((isBunting()?'Length per strip: ':'Flag size: ')+dimensions);
   }
-  if(quantity.value) rows.push((id==='flags' && isBunting()?'Number of strips: ':'Quantity: ')+quantity.valueAsNumber);
-  if(notes.value.trim()) rows.push('Details: '+notes.value.trim());
-  rows.push('Please confirm the price and collection date.');
+  if(!isLanyard(id)){
+    if(quantity.value) rows.push((id==='flags' && isBunting()?'Number of strips: ':'Quantity: ')+quantity.valueAsNumber);
+    if(notes.value.trim()) rows.push('Details: '+notes.value.trim());
+    rows.push('Please confirm the price and collection date.');
+  }
   const body=encodeURIComponent(rows.join('\n'));
   if(event.submitter?.value==='email'){
     location.href='mailto:printworld577@gmail.com?subject='+encodeURIComponent('Quote for '+name)+'&body='+body;
@@ -185,5 +231,10 @@ one('#form').addEventListener('submit',event=>{
     window.open('https://wa.me/923363454702?text='+body,'_blank','noopener,noreferrer');
   }
 });
+if(orderLink){
+  const campaign=quoteParams.get('utm_campaign');
+  if(campaign==='karachi_schools')useField.value='schools';
+  if(campaign==='karachi_travel')useField.value='travel';
+}
 showChoices();
-
+if(orderLink && priority)setPanel(true,one('.ribbon-intro [data-ask]'));
